@@ -1,0 +1,69 @@
+unmanaged implementation in class zbp_user_057 unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZI_USER_057 alias User
+draft table zuser_057_d
+lock master total etag LastChangedAtMax
+authorization master ( instance )
+{
+  create;
+  update;
+  delete;
+
+  field ( readonly, numbering : managed ) UserUuid;
+
+
+  draft action Edit;
+  draft action Activate;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+
+  association _Posts { create; with draft; }
+
+  mapping for zuser_057
+  {
+    UserUuid = user_uuid;
+    Username = username;
+    FullName = full_name;
+    Email = email;
+    Bio = bio;
+    ProfilePicUrl = profile_pic_url;
+    IsVerified = is_verified;
+    FollowerCount = follower_count;
+    AccountStatus = account_status;
+    CreatedAt = created_at;
+    LastChangedAt = last_changed_at;
+    LastChangedAtMax = last_changed_at_max;
+  }
+}
+
+define behavior for ZI_POST_057 alias Post
+draft table zpost_057_d
+lock dependent by _User
+authorization dependent by _User
+{
+  update;
+  delete;
+
+  // FIX 1 & 2: Use 'AuthorUuid' (matches CDS) and flag as readonly
+  field ( readonly ) AuthorUuid, PostUuid;
+
+  association _User { with draft; }
+
+  mapping for zpost_057
+  {
+    PostUuid = post_uuid;
+    AuthorUuid = author_uuid; // Mapping the FK correctly
+    ContentText = content_text;
+    MediaUrl = media_url;
+    MediaType = media_type;
+    LocationName = location_name;
+    LikesCount = likes_count;
+    CommentsCount = comments_count;
+    Visibility = visibility;
+    CreatedAt = created_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

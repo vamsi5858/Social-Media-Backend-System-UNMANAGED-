@@ -1,0 +1,27 @@
+projection;
+strict ( 2 );
+use draft;
+
+define behavior for ZC_USER_057 alias User
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+
+  use association _Posts { create; with draft; }
+}
+
+define behavior for ZC_POST_057 alias Post
+{
+  use update;
+  use delete;
+
+  use association _User { with draft; }
+}

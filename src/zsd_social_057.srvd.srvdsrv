@@ -1,0 +1,5 @@
+@EndUserText.label: 'Social Media Service'
+define service ZSD_SOCIAL_057 {
+  expose ZC_USER_057 as UserProfile;
+  expose ZC_POST_057 as Posts;
+}

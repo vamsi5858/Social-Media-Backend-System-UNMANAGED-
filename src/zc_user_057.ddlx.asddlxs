@@ -1,0 +1,50 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: { 
+    typeName: 'User Profile', 
+    typeNamePlural: 'User Profiles', 
+    title: { type: #STANDARD, value: 'Username' },
+    description: { value: 'FullName' }
+  }
+}
+annotate view ZC_USER_057 with 
+{
+  @UI.facet: [
+    { id: 'UserDetail',  purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'General Information', position: 10 },
+    { id: 'UserPosts',   purpose: #STANDARD, type: #LINEITEM_REFERENCE,      label: 'Feed / Posts',      targetElement: '_Posts', position: 20 }
+  ]
+
+  @UI: { lineItem: [{ position: 10 }], identification: [{ position: 10 }], selectionField: [{ position: 10 }] }
+  @EndUserText.label: 'User UUID'
+  UserUuid;
+
+  @UI: { lineItem: [{ position: 20 }], identification: [{ position: 20 }] }
+  @EndUserText.label: 'Username'
+  Username;
+
+  @UI: { lineItem: [{ position: 30 }], identification: [{ position: 30 }] }
+  @EndUserText.label: 'Full Name'
+  FullName;
+
+  @UI: { identification: [{ position: 40 }] }
+  @EndUserText.label: 'Email Address'
+  Email;
+
+  @UI: { identification: [{ position: 50 }] }
+  @UI.multiLineText: true
+  @EndUserText.label: 'Bio / Description'
+  Bio;
+
+  @UI: { lineItem: [{ position: 60 }], identification: [{ position: 60 }] }
+  @EndUserText.label: 'Verified Account'
+  IsVerified;
+
+  @UI: { lineItem: [{ position: 70 }], identification: [{ position: 70 }] }
+  @EndUserText.label: 'Followers'
+  FollowerCount;
+
+  @UI: { lineItem: [{ position: 80 }], identification: [{ position: 80 }] }
+  @EndUserText.label: 'Account Status'
+  AccountStatus;
+  
+}
